@@ -1,40 +1,176 @@
 .App {
   text-align: center;
-  background-color: #61dafb;
+  background-color: rgb(11, 22, 26);
   min-height: 100vh;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.flex-column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  justify-content: end;
+}
+.modal-container {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+.container {
+  position: relative;
+  width: 30%;
+  min-height: 50vh;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 1px;
+  background-color: #fff;
+  color: rgb(32, 30, 30);
+}
+
+.heading {
+  position: relative;
+  width: 100%;
+  margin-top: -50px;
+}
+.header {
+  font-size: 50px;
+}
+.content {
+  padding-right: 5px;
+  text-align: center;
+}
+.title {
+  color: #fff;
+  margin-bottom: 0px;
+  direction: rtl;
+  text-align: right;
+}
+.details {
+  margin-top: 0px;
+  direction: rtl;
+  text-align: right;
+}
+.hr {
+  width: 100%;
+  position: relative;
+  top: -40px;
+  border: 1px solid rgb(32, 30, 30, 0.1);
+}
+.button-groups {
+  margin-top: -40px;
+}
+.buttons {
+  color: #7f838a;
+}
+.todo-item {
+  width: 100%;
+  margin: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #3667bd;
+  color: #fff;
+  transition: all 0.2s ease-in-out !important;
+}
+.todo-item:hover {
+  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.4);
+  padding: 20px 0px;
+}
+.icon {
+  cursor: pointer;
+  border: solid 1px;
+  border-radius: 100%;
+  background-color: #fff;
+  padding: 2px;
+  transition: all 0.2s ease-in-out !important;
+}
+.icon:hover {
+  background-color: #c5c5c5;
+  box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.5);
+}
+.icon-delete {
+  color: #ce3939;
+  border: #ce3939;
+}
+.icon-edit {
+  color: #3968ce;
+  border: #3968ce;
+}
+.icon-checked {
+  background-color: #26d13d;
   color: white;
+  border: #44dd58;
+}
+.icon-unchecked {
+  background-color: #7b7e7b;
+  color: white;
+  border: #7b7e7b;
+}
+.checked-button {
+  background-color: #e9dfdf !important;
+  color: #a10606 !important;
+}
+.toggle-button:hover {
+  background-color: rgb(236, 226, 226) !important;
 }
 
-.App-link {
-  color: #61dafb;
+.task-edit {
+  padding: 10px;
+  width: 100%;
+  background-color: #fff;
+  position: absolute;
+  top: 15%;
+}
+.label {
+  text-align: left;
+  display: block;
+  margin-bottom: 10px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.edit-buttons {
+  display: flex;
+  justify-content: start;
+  padding: 10px;
+  gap: 20px;
+}
+.edit-button {
+  border: 0px;
+  background-color: #fff;
+  color: rgb(138, 29, 29);
+  font-size: 20px;
+  cursor: pointer;
+}
+.input {
+  width: 95%;
+  direction: rtl;
+  font-size: 20px;
+  border: 0px;
+  border-bottom: 1px solid rgb(32, 30, 30, 0.1);
+}
+
+/*Adding Fonts to App*/
+
+@font-face {
+  font-family: Alex;
+  src: url("/public/fonts/Alexandria-Black.ttf");
+  font-family: normal;
+}
+@font-face {
+  font-family: Alex;
+  src: url("/public/fonts/Alexandria-Light.ttf");
+  font-family: 100;
+}
+@font-face {
+  font-family: Alex;
+  src: url("/public/fonts/Alexandria-Bold.ttf");
+  font-family: bold;
 }
