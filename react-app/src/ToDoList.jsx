@@ -45,7 +45,7 @@ function ToDoList() {
     if (allTasks) {
       setTasks(JSON.parse(allTasks));
     }
-  }, []);
+  }, [setTasks]);
   return (
     <>
       <div className="container">
