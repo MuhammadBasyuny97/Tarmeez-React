@@ -10,7 +10,6 @@ import AddTaskComponent from "./components/AddTaskComponent";
 import { v4 as uuidv4 } from "uuid";
 
 function ToDoList() {
-  const [showEditModal, setShowEditModal] = useState(false);
   const { tasks, setTasks } = useContext(TasksContext);
   const [inputValue, setInputValue] = useState("");
   const [taskStatus, setTaskStatus] = useState("all");

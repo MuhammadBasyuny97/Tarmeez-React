@@ -1,14 +1,10 @@
 import { Stack, Button, TextField } from "@mui/material";
-import { useContext, useState } from "react";
-import { TasksContext } from "../contexts/TasksContext";
 
 export default function AddTaskComponent({
   inputValue,
   inputChangeHandler,
   handleAddTask,
 }) {
-  const [task, setTask] = useState("");
-
   return (
     <Stack direction={"row"} spacing={1} sx={{ width: "100%", margin: "10px" }}>
       <Button

@@ -1,7 +1,6 @@
 import "./App.css";
 
 import ToDoList from "./ToDoList";
-import TaskEdit from "./components/TaskEdit";
 import TasksProvider from "./contexts/TasksContext";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 

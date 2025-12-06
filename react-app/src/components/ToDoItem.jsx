@@ -1,4 +1,3 @@
-import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -14,8 +13,7 @@ import EditDialog from "../modals/EditDialog";
 export default function ToDoItem(props) {
   const { task } = props;
   const { id, title, description: details } = task;
-  const { tasks, setTasks, handleChecked, handleDeleted } =
-    useContext(TasksContext);
+  const { handleChecked } = useContext(TasksContext);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
