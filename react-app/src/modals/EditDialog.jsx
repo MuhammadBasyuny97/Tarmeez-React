@@ -1,18 +1,25 @@
 import { useContext, useState } from "react";
+import { useToast } from "../contexts/ToastContext";
 import { TasksContext } from "../contexts/TasksContext";
 
-export default function EditDialog({ showEditModal, setShowEditModal, task }) {
+export default function EditDialog({
+  showEditDialog,
+  setShowEditDialog,
+  task,
+}) {
   const { tasks, setTasks } = useContext(TasksContext);
   const [taskInput, setTaskInput] = useState({
     title: task.title,
     description: task.description,
   });
 
+  const { setShowHideToast } = useToast();
+
   const { id, title, description } = task;
 
   //Event Handlers
   function EditCloseHandler() {
-    setShowEditModal(false);
+    setShowEditDialog(false);
   }
 
   function EditConfirmHandler() {
@@ -27,10 +34,11 @@ export default function EditDialog({ showEditModal, setShowEditModal, task }) {
     );
     setTasks(tasksAfterUpdate);
     localStorage.setItem("tasks", JSON.stringify(tasksAfterUpdate));
-    setShowEditModal(false);
+    setShowHideToast("تم تعديل المهمة بنجاح");
+    setShowEditDialog(false);
   }
   return (
-    showEditModal && (
+    showEditDialog && (
       <div className="modal-container flex-column">
         <div className="task-edit">
           <h1 style={{ textAlign: "right", padding: "10px" }}>تعديل المهمة</h1>

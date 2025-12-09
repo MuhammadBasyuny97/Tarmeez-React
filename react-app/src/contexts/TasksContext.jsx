@@ -1,5 +1,6 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useContext } from "react";
 import { v4 as uuidv4 } from "uuid";
+import { useToast } from "./ToastContext";
 
 const initialTasks = [
   {
@@ -25,6 +26,7 @@ export const TasksContext = createContext();
 
 export default function TasksProvider({ children }) {
   const [tasks, setTasks] = useState(initialTasks);
+  const { setShowHideToast } = useToast();
   function handleChecked(id) {
     const updatedTasks = tasks.map((task) => {
       if (task.id === id) {
@@ -35,12 +37,14 @@ export default function TasksProvider({ children }) {
     });
     setTasks(updatedTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    setShowHideToast("تم تغيير حالة المهمة بنجاح");
   }
 
   function handleDeleted(id) {
     const tasksAfterDeletion = tasks.filter((task) => task.id !== id);
     setTasks(tasksAfterDeletion);
     localStorage.setItem("tasks", JSON.stringify(tasksAfterDeletion));
+    setShowHideToast("تم حذف المهمة بنجاح");
   }
 
   return (

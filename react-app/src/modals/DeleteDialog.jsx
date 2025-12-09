@@ -18,7 +18,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function DeleteDialog({
   showDeleteDialog,
   setShowDeleteDialog,
-  id,
+  task,
 }) {
   const { handleDeleted } = useContext(TasksContext);
 
@@ -32,7 +32,7 @@ export default function DeleteDialog({
   }
   function handleConfirmDelete() {
     setShowDeleteDialog(false);
-    handleDeleted(id);
+    handleDeleted(task.id);
   }
   return (
     <React.Fragment>

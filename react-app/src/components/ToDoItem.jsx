@@ -8,35 +8,22 @@ import { useContext, useState } from "react";
 import { TasksContext } from "../contexts/TasksContext";
 
 //Components
-import DeleteDialog from "../modals/DeleteDialog";
-import EditDialog from "../modals/EditDialog";
+
 export default function ToDoItem(props) {
-  const { task } = props;
+  const { task, showDeleteDialog, showEditDialog } = props;
   const { id, title, description: details } = task;
   const { handleChecked } = useContext(TasksContext);
-  const [showEditModal, setShowEditModal] = useState(false);
-  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   //Event Handlers
   function handleDeleteClick() {
-    setShowDeleteDialog(true);
+    showDeleteDialog(task);
   }
 
   function handleEditClick() {
-    setShowEditModal(true);
+    showEditDialog(task);
   }
   return (
     <>
-      <DeleteDialog
-        showDeleteDialog={showDeleteDialog}
-        setShowDeleteDialog={setShowDeleteDialog}
-        id={id}
-      />
-      <EditDialog
-        showEditModal={showEditModal}
-        setShowEditModal={setShowEditModal}
-        task={task}
-      />
       <div className="todo-item">
         <Stack
           spacing={1.5}

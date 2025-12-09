@@ -1,8 +1,8 @@
 import "./App.css";
-
 import ToDoList from "./ToDoList";
 import TasksProvider from "./contexts/TasksContext";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
+import ToastProvider from "./contexts/ToastContext";
 
 const theme = createTheme({
   typography: {
@@ -20,15 +20,18 @@ const theme = createTheme({
 
 function App() {
   // const [tasks, setTasks] = useState(initialTasks);
+
   return (
     <ThemeProvider theme={theme}>
-      <TasksProvider>
-        <div className="App flex">
-          <ToDoList />
+      <ToastProvider>
+        <TasksProvider>
+          <div className="App flex">
+            <ToDoList />
 
-          {/*<TaskEdit showEditModal={false} />*/}
-        </div>
-      </TasksProvider>
+            {/*<TaskEdit showEditModal={false} />*/}
+          </div>
+        </TasksProvider>
+      </ToastProvider>
     </ThemeProvider>
   );
 }
