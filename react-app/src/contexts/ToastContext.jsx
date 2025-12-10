@@ -1,9 +1,9 @@
 import { createContext, useState, useContext } from "react";
 import Snackbar from "../components/SnackBar";
 
-export const ToastContext = createContext({});
+const ToastContext = createContext({});
 
-export default function ToastProvider({ children }) {
+function ToastProvider({ children }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -21,3 +21,5 @@ export default function ToastProvider({ children }) {
 }
 
 export const useToast = () => useContext(ToastContext);
+
+export default ToastProvider;

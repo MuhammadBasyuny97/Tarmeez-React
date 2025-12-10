@@ -1,6 +1,6 @@
 import "./App.css";
 import ToDoList from "./ToDoList";
-import TasksProvider from "./contexts/TasksContext";
+import TodosProvider from "./contexts/TodosContext";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import ToastProvider from "./contexts/ToastContext";
 
@@ -24,13 +24,13 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <ToastProvider>
-        <TasksProvider>
+        <TodosProvider>
           <div className="App flex">
             <ToDoList />
 
             {/*<TaskEdit showEditModal={false} />*/}
           </div>
-        </TasksProvider>
+        </TodosProvider>
       </ToastProvider>
     </ThemeProvider>
   );

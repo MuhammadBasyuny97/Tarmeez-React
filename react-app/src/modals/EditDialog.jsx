@@ -1,13 +1,12 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useToast } from "../contexts/ToastContext";
-import { TasksContext } from "../contexts/TasksContext";
 
 export default function EditDialog({
   showEditDialog,
   setShowEditDialog,
   task,
+  todosDispatch,
 }) {
-  const { tasks, setTasks } = useContext(TasksContext);
   const [taskInput, setTaskInput] = useState({
     title: task.title,
     description: task.description,
@@ -23,17 +22,14 @@ export default function EditDialog({
   }
 
   function EditConfirmHandler() {
-    let updatedTask = tasks.find((task) => task.id === id);
-    updatedTask = {
-      ...updatedTask,
-      title: taskInput.title,
-      description: taskInput.description,
-    };
-    const tasksAfterUpdate = tasks.map((task) =>
-      task.id === id ? updatedTask : task
-    );
-    setTasks(tasksAfterUpdate);
-    localStorage.setItem("tasks", JSON.stringify(tasksAfterUpdate));
+    todosDispatch({
+      type: "EDIT_TASK",
+      payload: {
+        id,
+        titleInput: taskInput.title,
+        descriptionInput: taskInput.description,
+      },
+    });
     setShowHideToast("تم تعديل المهمة بنجاح");
     setShowEditDialog(false);
   }

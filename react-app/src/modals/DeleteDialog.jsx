@@ -6,10 +6,10 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
-
+import { useToast } from "../contexts/ToastContext";
+import { todolistReducer } from "../reducers/todolistReducer";
 // Hooks
-import { useContext } from "react";
-import { TasksContext } from "../contexts/TasksContext";
+import { useReducer } from "react";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -19,8 +19,9 @@ export default function DeleteDialog({
   showDeleteDialog,
   setShowDeleteDialog,
   task,
+  todosDispatch,
 }) {
-  const { handleDeleted } = useContext(TasksContext);
+  const { setShowHideToast } = useToast();
 
   // Event Handlers
   function onCloseDeleteHandler() {
@@ -31,8 +32,9 @@ export default function DeleteDialog({
     setShowDeleteDialog(false);
   }
   function handleConfirmDelete() {
+    todosDispatch({ type: "DELETE_TASK", payload: { id: task.id } });
     setShowDeleteDialog(false);
-    handleDeleted(task.id);
+    setShowHideToast("تم حذف المهمة بنجاح");
   }
   return (
     <React.Fragment>

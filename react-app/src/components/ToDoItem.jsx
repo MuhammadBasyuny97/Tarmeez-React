@@ -4,17 +4,23 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import CheckOutlinedIcon from "@mui/icons-material/CheckOutlined";
 
 //Hooks
-import { useContext, useState } from "react";
-import { TasksContext } from "../contexts/TasksContext";
+import { useToast } from "../contexts/ToastContext";
+import { useTodos } from "../contexts/TodosContext";
 
 //Components
 
 export default function ToDoItem(props) {
   const { task, showDeleteDialog, showEditDialog } = props;
   const { id, title, description: details } = task;
-  const { handleChecked } = useContext(TasksContext);
+  const { todosDispatch } = useTodos();
+  const { setShowHideToast } = useToast();
 
   //Event Handlers
+  function handleChecked() {
+    todosDispatch({ type: "UPDATE_TASK_STATUS", payload: { id } });
+
+    setShowHideToast("تم تغيير حالة المهمة بنجاح");
+  }
   function handleDeleteClick() {
     showDeleteDialog(task);
   }
@@ -53,7 +59,7 @@ export default function ToDoItem(props) {
           {/* Check Button */}
           <CheckOutlinedIcon
             id={id}
-            onClick={() => handleChecked(id)}
+            onClick={handleChecked}
             className={`${
               task.isDone ? "icon-checked" : "icon-unchecked"
             } icon `}

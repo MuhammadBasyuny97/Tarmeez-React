@@ -1,6 +1,5 @@
 import "./App.css";
-import { useContext, useEffect, useState, useMemo } from "react";
-import { TasksContext } from "./contexts/TasksContext";
+import { useEffect, useState, useMemo } from "react";
 import { useToast } from "./contexts/ToastContext";
 /* Import Components and MUI elements */
 import ButtonGroups from "./components/ButtonGroup";
@@ -8,12 +7,12 @@ import ToDoItem from "./components/ToDoItem";
 import AddTaskComponent from "./components/AddTaskComponent";
 import DeleteDialog from "./modals/DeleteDialog";
 import EditDialog from "./modals/EditDialog";
+import { useTodos } from "./contexts/TodosContext";
 
 /* Import Packages */
-import { v4 as uuidv4 } from "uuid";
 
 function ToDoList() {
-  const { tasks, setTasks } = useContext(TasksContext);
+  const { todos, todosDispatch } = useTodos();
   const { setShowHideToast } = useToast();
   const [inputValue, setInputValue] = useState("");
   const [taskStatus, setTaskStatus] = useState("all");
@@ -21,14 +20,14 @@ function ToDoList() {
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [taskDialog, setTaskDialog] = useState({});
 
-  let renderedTasks = tasks;
+  let renderedTasks = todos;
 
   const completedTasks = useMemo(() => {
-    return tasks.filter((task) => task.isDone === false);
-  }, [tasks]);
+    return todos.filter((task) => task.isDone === false);
+  }, [todos]);
   const notCompletedTasks = useMemo(() => {
-    return tasks.filter((task) => task.isDone === true);
-  }, [tasks]);
+    return todos.filter((task) => task.isDone === true);
+  }, [todos]);
   if (taskStatus === "unchecked") {
     renderedTasks = completedTasks;
   } else if (taskStatus === "checked") {
@@ -37,11 +36,10 @@ function ToDoList() {
 
   //Hooks
   useEffect(() => {
-    let allTasks = localStorage.getItem("tasks");
-    if (allTasks) {
-      setTasks(JSON.parse(allTasks));
-    }
-  }, [setTasks]);
+    todosDispatch({
+      type: "GET_TASKS",
+    });
+  }, []);
 
   //Event Handlers
   function inputChangeHandler(e) {
@@ -49,14 +47,12 @@ function ToDoList() {
   }
 
   function handleAddTask() {
-    const newTasks = [
-      ...tasks,
-      { id: uuidv4(), title: inputValue, description: "", isDone: false },
-    ];
-    setTasks(newTasks);
-    localStorage.setItem("tasks", JSON.stringify(newTasks));
-    setInputValue("");
+    todosDispatch({
+      type: "ADD_TASK",
+      payload: { titleInput: inputValue },
+    });
     setShowHideToast("تم إضافة المهمة بنجاح");
+    setInputValue("");
   }
 
   function showDeleteDialogHandler(task) {
@@ -86,6 +82,7 @@ function ToDoList() {
         showDeleteDialog={showDeleteDialog}
         setShowDeleteDialog={setShowDeleteDialog}
         task={taskDialog}
+        todosDispatch={todosDispatch}
       />
 
       <div className="container">
@@ -97,6 +94,7 @@ function ToDoList() {
           showEditDialog={showEditDialog}
           setShowEditDialog={setShowEditDialog}
           task={taskDialog}
+          todosDispatch={todosDispatch}
         />
         <ButtonGroups taskStatus={taskStatus} setTaskStatus={setTaskStatus} />
 

@@ -40,17 +40,8 @@ export default function TasksProvider({ children }) {
     setShowHideToast("تم تغيير حالة المهمة بنجاح");
   }
 
-  function handleDeleted(id) {
-    const tasksAfterDeletion = tasks.filter((task) => task.id !== id);
-    setTasks(tasksAfterDeletion);
-    localStorage.setItem("tasks", JSON.stringify(tasksAfterDeletion));
-    setShowHideToast("تم حذف المهمة بنجاح");
-  }
-
   return (
-    <TasksContext.Provider
-      value={{ tasks, setTasks, handleChecked, handleDeleted }}
-    >
+    <TasksContext.Provider value={{ tasks, setTasks, handleChecked }}>
       {children}
     </TasksContext.Provider>
   );
