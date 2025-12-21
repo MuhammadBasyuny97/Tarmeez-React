@@ -1,38 +1,28 @@
-import logo from "./logo.svg";
 import "./App.css";
-import { useState } from "react";
-import Test from "./Test";
-import Form from "./Form";
-import LoanForm from "./LoanForm";
+
+//MUI Components
+import { createTheme, ThemeProvider } from "@mui/material";
+
+//Components
+import Card from "./components/Card.jsx";
 
 function App() {
-  const [name, setName] = useState("Rohit");
-  console.log("Rendering on: ", name);
-  let x = "Ford";
+  const theme = createTheme({
+    palette: {
+      primary: {
+        main: "#1976d2",
+      },
+    },
+    typography: {
+      fontFamily: ["IBM"],
+    },
+  });
   return (
-    <div className="App">
-      {/*<Test color={"Red"} model={x} year={1995} />*/}
-      {/* <Form color={"Red"} model={x} year={1995} />*/}
-      {/*<header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-        <button onClick={() => setName("Nader")}>Click Me</button>
-        <h1>
-          Mutating the State without using it in the JSX and Still Rerendering
-        </h1>
-      </header>*/}
-      <LoanForm />
-    </div>
+    <ThemeProvider theme={theme}>
+      <div className="App">
+        <Card />
+      </div>
+    </ThemeProvider>
   );
 }
 
